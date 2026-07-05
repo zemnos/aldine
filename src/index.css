@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Archivo:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Archivo', sans-serif;
+}
+
+.font-fraunces {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 144, 'wght' 200, 'SOFT' 0, 'WONK' 0;
+}
+
+body {
+  margin: 0;
+  background-color: #f3eee3;
+  color: #17130e;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Endless glyph specimen strip along the bottom. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-rise { animation: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-rise-1 { animation: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.anim-rise-2 { animation: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-rise-1, .anim-rise-2, .animate-marquee {
+    animation: none;
+  }
+}
